@@ -8,21 +8,30 @@
 <meta name="theme-color" content="#1a1a1a">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="noel/pochette-512.jpg">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="assets/fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/caveat-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="noel/affiche-paroles.webp" as="image" type="image/webp" fetchpriority="high">
 <style>
+@font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/fonts/caveat-600.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/poppins-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/poppins-500.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/fonts/poppins-600.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root { --bg: #1a1a1a; --line: #3a3733; --or: #c9ad68; --or2: #91804f; --txt: #fff; --mut: #b9b4aa; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-padding-top: 16px; }
+html { scroll-padding-top: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); }
 body { margin: 0; background: var(--bg); color: var(--txt); font: 16px/1.5 Poppins, system-ui, sans-serif; overflow-x: hidden; padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
-button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; text-align: left; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; text-align: left; touch-action: manipulation; }
+body, button { -webkit-tap-highlight-color: transparent; }
+.song:active { background: rgba(255, 255, 255, .04); }
 :focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
 .wrap { max-width: 640px; margin: 0 auto; padding: 0 16px; }
 .flakes { position: fixed; inset: 0; pointer-events: none; z-index: -1; color: var(--or2); }
 .flakes svg { position: absolute; opacity: .16; }
 .poster { margin: 0 -16px; position: relative; aspect-ratio: 1413 / 1500; overflow: hidden; }
-.poster img { width: 100%; height: auto; display: block; }
+.poster img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 .poster::after { content: ''; position: absolute; inset: auto 0 0; height: 6%; background: linear-gradient(transparent, var(--bg)); }
 h1 { font: 600 clamp(40px, 11vw, 54px)/1 Caveat, cursive; margin: 4px 0 6px; }
 .sub { margin: 0 0 18px; color: var(--mut); font-size: 14.5px; }
@@ -88,7 +97,7 @@ footer { color: var(--mut); font-size: 13px; padding: 28px 0 8px; text-align: ce
 <div class="flakes" id="flakes" aria-hidden="true"></div>
 <div class="wrap">
   <section id="home">
-    <div class="poster"><img src="noel/affiche.jpg" width="1413" height="2000" alt="Le chœur scout Adjuva Nos présente le concert de Noël"></div>
+    <div class="poster"><picture><source srcset="noel/affiche-paroles.webp" type="image/webp"><img src="noel/affiche-paroles.jpg" width="828" height="879" fetchpriority="high" decoding="async" alt="Le chœur scout Adjuva Nos présente le concert de Noël, mercredi 2 décembre, église du Saint-Nom-de-Jésus"></picture></div>
     <h1>Les paroles</h1>
     <p class="sub">Touchez un chant pour lire ses paroles. Le chant en cours est encadré.</p>
     <div class="welcome" id="welcome" hidden>
@@ -110,6 +119,7 @@ footer { color: var(--mut); font-size: 13px; padding: 28px 0 8px; text-align: ce
 <script src="paroles/textes.js"></script>
 <script src="paroles/live.js"></script>
 <script>
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 (() => {
   const $ = id => document.getElementById(id);
   const key = s => s.id || 'trois-routes';
@@ -154,12 +164,13 @@ footer { color: var(--mut); font-size: 13px; padding: 28px 0 8px; text-align: ce
   // navigation : #3 = paroles du 3e chant (le bouton « retour » du téléphone fonctionne)
   function route() {
     const m = location.hash.match(/^#(\d+)$/), i = m ? +m[1] - 1 : -1;
+    if (open < 0 && NOEL[i]) homeY = scrollY;
     open = NOEL[i] ? i : -1;
     $('home').hidden = open >= 0; $('text').hidden = open < 0;
-    if (open >= 0) { renderText(open, true, enterDelay); enterDelay = 0; window.scrollTo(0, 0); } else renderList();
+    if (open >= 0) { renderText(open, true, enterDelay); enterDelay = 0; window.scrollTo(0, 0); } else { renderList(); window.scrollTo(0, homeY); }
     renderPill();
   }
-  let fromList = false, enterDelay = 0;   // arrivé sur les paroles depuis la liste : « retour » = page précédente
+  let fromList = false, enterDelay = 0, homeY = 0;   // arrivé sur les paroles depuis la liste : « retour » = page précédente
   const go = i => { fromList = open < 0 && i >= 0; location.hash = i >= 0 ? '#' + (i + 1) : ''; };
   $('list').onclick = e => { const b = e.target.closest('.song'); if (b) go(+b.dataset.i); };
   $('text').onclick = e => {
@@ -180,9 +191,21 @@ footer { color: var(--mut); font-size: 13px; padding: 28px 0 8px; text-align: ce
     setTimeout(() => { enterDelay = 1250; location.replace('#' + (n + 1)); }, 650);
     tTimer = setTimeout(() => { T.classList.remove('on'); tTimer = setTimeout(() => { T.hidden = true; }, 520); }, 1900);
   }
-  liveConnect(e => {
-    liveStep = etatDe(e.i);
+  const memo = (() => { try { const m = JSON.parse(localStorage.getItem('paroles-etat') || 'null'); return m && Date.now() - m.at < 20 * 60e3 ? m.i : null; } catch { return null; } })();
+  let premier = true;
+  function etat(i) {
+    liveStep = etatDe(i);
     liveSong = liveStep.chant && NOEL[liveStep.chant - 1] ? liveStep.chant - 1 : -1;
+  }
+  if (memo !== null) { etat(memo); if (liveSong >= 0) lastLive = liveSong; }
+  liveConnect(e => {
+    try { localStorage.setItem('paroles-etat', JSON.stringify({ i: e.i, at: Date.now() })); } catch {}
+    if (premier) {   // première réponse du serveur : on se met à jour sans animation
+      premier = false; etat(e.i); if (liveSong >= 0) lastLive = liveSong;
+      if (open >= 0) { const y = scrollY; renderText(open); scrollTo(0, y); } else renderList();
+      return renderPill();
+    }
+    etat(e.i);
     // on lisait le chant qui était en direct et on passe au suivant : on suit automatiquement
     if (open >= 0 && open === lastLive && liveSong >= 0 && liveSong !== open) { const avant = open; lastLive = liveSong; versChant(liveSong, avant); return; }
     const avant = lastLive;

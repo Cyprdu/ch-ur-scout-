@@ -26,6 +26,8 @@ window.liveConnect = function (onEtat) {
   }
   // téléphone sorti de veille : on se remet à jour tout de suite
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { fetchEtat(); open(); } });
+  addEventListener('pageshow', e => { if (e.persisted) { fetchEtat(); open(); } });   // retour arrière depuis une autre page
+  addEventListener('online', () => { retry = 1000; open(); });
   setInterval(() => { if (ws && ws.readyState === 1) ws.send('ping'); }, 50000);
   open();
   return { get: () => last, refresh: fetchEtat };

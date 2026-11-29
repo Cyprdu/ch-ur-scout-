@@ -1,6 +1,7 @@
 /* Direct du concert : l'étape en cours (chant ou saynète), envoyée à tous les téléphones.
    Les fichiers du site sont servis directement par Cloudflare ; ce script ne reçoit que /live/…
-   - GET  /live/ws     : WebSocket, reçoit {i, n} à chaque changement (i : voir etatDe dans paroles/live.js)
+   - GET  /live/ws     : WebSocket, reçoit {i, n, t, d} à chaque changement (i : voir etatDe dans paroles/live.js ;
+                         t = début de l'étape, d = début du concert, en ms)
    - GET  /live/etat   : {i, n} (secours si le WebSocket ne passe pas)
    - POST /live/etape  : {k, i} — k = code de la télécommande (son empreinte SHA-256 est dans wrangler.jsonc) */
 import { DurableObject } from 'cloudflare:workers';
@@ -14,7 +15,8 @@ async function sha256(t) {
 
 export class Direct extends DurableObject {
   async etat() {
-    return { i: (await this.ctx.storage.get('i')) ?? -1, n: this.ctx.getWebSockets().length };
+    const s = await this.ctx.storage.get(['i', 't', 'd']);
+    return { i: s.get('i') ?? -1, t: s.get('t') ?? null, d: s.get('d') ?? null, s: Date.now(), n: this.ctx.getWebSockets().length };
   }
 
   async fetch(req) {
@@ -28,7 +30,10 @@ export class Direct extends DurableObject {
     }
     if (url.pathname === '/live/etape' && req.method === 'POST') {
       const { i } = await req.json();
-      await this.ctx.storage.put('i', i);
+      const avant = await this.etat(), now = Date.now();
+      // début du concert : premier passage à un chant ou une saynète ; effacé au retour « avant le concert »
+      const d = i === -1 ? null : i > 0 ? (avant.d ?? now) : avant.d;
+      await this.ctx.storage.put({ i, t: i === avant.i ? avant.t ?? now : now, d });
       const msg = JSON.stringify(await this.etat());
       for (const ws of this.ctx.getWebSockets()) try { ws.send(msg); } catch {}
       return new Response(msg, { headers: { 'content-type': 'application/json' } });

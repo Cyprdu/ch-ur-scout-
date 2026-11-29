@@ -4,105 +4,191 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Télécommande du concert</title>
-<meta name="theme-color" content="#1a1a1a">
+<meta name="color-scheme" content="dark">
+<title>Régie · Concert de Noël</title>
+<meta name="theme-color" content="#141414">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="noel/pochette-512.jpg">
 <style>
-:root { --bg: #1a1a1a; --line: #3a3733; --or: #c9ad68; --or2: #91804f; --mut: #b9b4aa; }
+:root { --bg: #141414; --pan: #1c1b19; --pan2: #262420; --line: #34312c; --or: #c9ad68; --or2: #91804f; --mut: #9d978c; --txt: #f4f1ea; --red: #e0574f; --green: #3fb950; --r: 14px; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--bg); color: #fff; font: 16px/1.45 system-ui, sans-serif; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
-button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
-button:disabled { opacity: .35; }
-.top { display: flex; justify-content: space-between; align-items: center; color: var(--mut); font-size: 14px; }
-.st { display: flex; align-items: center; gap: 8px; }
-.st i { width: 9px; height: 9px; border-radius: 50%; background: #c0392b; }
-.st.ok i { background: #3fb950; }
-.cur { margin: 18px 0 10px; padding: 16px 18px; border: 1.5px solid var(--or); border-radius: 14px; }
-.cur small { color: var(--or); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
-.cur b { display: block; font-size: 24px; line-height: 1.25; margin-top: 4px; }
-.btns { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
-.btns button { min-height: 92px; border-radius: 14px; font-size: 19px; font-weight: 600; border: 1.5px solid var(--line); }
-.btns #nextB { background: var(--or); color: #1a1a1a; border-color: var(--or); }
-.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-.modes button { min-height: 56px; border-radius: 12px; border: 1.5px solid var(--or2); color: var(--or); font-weight: 600; }
-.modes button.on { background: var(--or); color: #1a1a1a; border-color: var(--or); }
-.lock { display: block; width: 100%; margin-top: 10px; min-height: 52px; border-radius: 12px; border: 1px dashed var(--or2); color: var(--or); font-weight: 600; }
-.lock.on { border-style: solid; background: rgba(201, 173, 104, .1); }
-.alt { display: block; margin: 6px 2px 0; padding: 6px 0; color: var(--or); font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; }
-.help { color: var(--mut); font-size: 13.5px; margin: 8px 2px 0; }
-h2 { margin: 24px 0 6px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--or); }
-ol { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-ol button { display: flex; gap: 10px; width: 100%; text-align: left; padding: 12px 6px; border-bottom: 1px solid var(--line); font-size: 15.5px; }
-ol button.sy { padding: 7px 6px; font-size: 13px; color: var(--mut); font-style: italic; }
-ol button.sy span:first-child { color: var(--or); font-style: normal; }
-ol button.on { color: #1a1a1a; background: var(--or); border-radius: 8px; font-weight: 600; }
-ol span:first-child { width: 22px; flex: none; text-align: right; opacity: .7; }
-.reset { display: block; width: 100%; margin-top: 18px; min-height: 46px; border-radius: 12px; border: 1px solid var(--line); color: var(--mut); font-size: 14.5px; }
-.err { margin-top: 14px; padding: 12px; border-radius: 10px; background: #5c1f1f; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--txt); font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+button:disabled { opacity: .35; cursor: default; }
+:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+.lbl { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); }
+
+/* barre du haut */
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; padding-top: max(8px, env(safe-area-inset-top)); background: rgba(20, 20, 20, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand b { font-size: 16px; }
+.brand .sub { color: var(--mut); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.net { width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px rgba(224, 87, 79, .2); }
+.net.ok { background: var(--green); box-shadow: 0 0 0 3px rgba(63, 185, 80, .2); }
+.stats { display: flex; align-items: center; gap: 20px; }
+.stat { text-align: right; }
+.stat small { display: block; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); }
+.stat b { font-size: 17px; font-weight: 600; }
+.clock b { font-size: 26px; font-weight: 700; color: var(--or); letter-spacing: .02em; }
+
+.err { margin: 12px 16px 0; padding: 10px 14px; border-radius: 10px; background: #5c1f1f; }
+.wrap { display: grid; gap: 12px; max-width: 1500px; margin: 0 auto; padding: 12px 16px calc(112px + env(safe-area-inset-bottom)); grid-template-areas: "air" "next" "ctrl" "modes" "run" "side"; }
+.card { background: var(--pan); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; }
+
+/* à l'antenne */
+.air { grid-area: air; border-color: var(--or2); background: linear-gradient(180deg, rgba(201, 173, 104, .11), rgba(201, 173, 104, .02)); }
+.air.flash { animation: flash .7s ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 3px var(--or); } }
+.air .head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tag { display: inline-flex; align-items: center; gap: 7px; padding: 4px 9px; border-radius: 6px; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; background: var(--pan2); color: var(--mut); }
+.tag.live { background: var(--red); color: #fff; }
+.tag.live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: blink 1.6s infinite; }
+@keyframes blink { 50% { opacity: .3; } }
+.tag.acc { background: rgba(201, 173, 104, .18); color: var(--or); }
+.chrono { text-align: right; line-height: 1.1; }
+.chrono b { display: block; font-size: 24px; font-weight: 700; color: var(--or); }
+.chrono small { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--mut); }
+.air .now { margin-top: 12px; font-size: clamp(24px, 5.6vw, 40px); font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.air .kind { margin-top: 6px; color: var(--mut); font-size: 14px; }
+.air .meta { display: flex; gap: 18px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--mut); font-size: 13px; }
+.air .meta b { color: var(--txt); font-weight: 600; }
+.next { grid-area: next; display: flex; align-items: baseline; gap: 12px; padding: 12px 16px; }
+.next b { font-size: 17px; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+
+/* commandes */
+.ctrl { grid-area: ctrl; display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+.ctrl button { min-height: 84px; border-radius: var(--r); border: 1px solid var(--line); background: var(--pan2); font-size: 18px; font-weight: 700; transition: transform .08s; }
+.ctrl #nextB { background: var(--or); border-color: var(--or); color: #17150f; }
+.ctrl button small { display: block; margin-top: 3px; font-size: 11px; font-weight: 600; opacity: .6; }
+.ctrl button:active:not(:disabled) { transform: scale(.97); }
+.modes { grid-area: modes; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.modes button { min-height: 50px; border-radius: 12px; border: 1px solid var(--or2); color: var(--or); font-weight: 600; }
+.modes button.on { background: var(--or); border-color: var(--or); color: #17150f; }
+
+/* conducteur */
+.run { grid-area: run; padding: 12px 10px; }
+.run .lbl { display: flex; justify-content: space-between; padding: 0 6px 8px; }
+ol { list-style: none; margin: 0; padding: 0; }
+li + li { border-top: 1px solid rgba(52, 49, 44, .6); }
+ol button { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 8px 8px; border-radius: 10px; text-align: left; }
+ol .n { color: var(--mut); font-weight: 600; text-align: right; }
+ol .t { min-width: 0; overflow-wrap: anywhere; }
+ol .st { font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mut); white-space: nowrap; }
+ol button.sy { min-height: 36px; font-size: 14px; color: var(--mut); font-style: italic; }
+ol button.sy .n { color: var(--or2); font-style: normal; }
+ol button.done { opacity: .42; }
+ol button.nx .st { color: var(--or); }
+ol button.on { background: var(--or); color: #17150f; opacity: 1; font-weight: 700; font-style: normal; }
+ol button.on .n, ol button.on .st { color: #17150f; }
+ol button.arm { background: rgba(201, 173, 104, .16); box-shadow: inset 0 0 0 1px var(--or); opacity: 1; }
+ol button.arm .st { color: var(--or); }
+@media (hover: hover) { ol button:hover:not(.on):not(.arm) { background: var(--pan2); } }
+
+/* réglages */
+.side { grid-area: side; display: grid; gap: 12px; align-content: start; }
+.side .card p { margin: 8px 0 0; color: var(--mut); font-size: 13.5px; }
+.wide { display: block; width: 100%; min-height: 48px; margin-top: 10px; border-radius: 12px; border: 1px solid var(--line); font-weight: 600; }
+.wide.gold { border: 1px dashed var(--or2); color: var(--or); }
+.wide.gold.on { border-style: solid; background: rgba(201, 173, 104, .1); }
+.wide.danger.arm { border-color: var(--red); color: var(--red); }
+.link { margin-top: 8px; padding: 4px 0; color: var(--or); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+.keys { display: none; }
+.keys dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 10px 0 0; font-size: 13.5px; }
+.keys dt { text-align: right; }
+.keys kbd { display: inline-block; min-width: 26px; padding: 1px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; font: 600 12px/1.6 system-ui, sans-serif; text-align: center; color: var(--txt); }
+.keys dd { margin: 0; color: var(--mut); }
+
+/* téléphone : gros boutons toujours sous le pouce */
+@media (max-width: 759px) {
+  .ctrl { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(20, 20, 20, .95); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
+  .ctrl button { min-height: 66px; }
+  .ctrl button small { display: none; }
+  .brand .sub { display: none; }
+  .wrap { grid-template-areas: "air" "next" "modes" "run" "side"; }
+  .stats { gap: 14px; }
+  .clock b { font-size: 22px; }
+}
+@media (max-width: 380px) { .brand b { display: none; } }
+/* tablette et ordinateur : conducteur à droite, toujours visible */
+@media (min-width: 760px) {
+  .wrap { grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr); grid-template-areas: "air run" "next run" "ctrl run" "modes run" "side run"; grid-template-rows: auto auto auto auto 1fr; align-items: start; padding-bottom: 16px; }
+  .run { position: sticky; top: 74px; max-height: calc(100dvh - 90px); overflow: auto; overscroll-behavior: contain; }
+  .ctrl button { min-height: 110px; font-size: 21px; }
+}
+@media (min-width: 1180px) {
+  .wrap { grid-template-columns: minmax(0, 1.2fr) minmax(320px, 1fr) 300px; grid-template-areas: "air run side" "next run side" "ctrl run side" "modes run side"; grid-template-rows: auto auto auto 1fr; }
+  .side { position: sticky; top: 74px; }
+}
+@media (hover: hover) and (pointer: fine) { .keys { display: block; } .lockc { display: none; } }
+@media (prefers-reduced-motion: reduce) { .air.flash, .tag.live::before { animation: none; } }
 </style>
 </head>
 <body>
-<div class="top"><span>Télécommande · Concert de Noël</span><span class="st" id="st"><i></i><span id="stT">connexion…</span></span></div>
+<header class="top">
+  <div class="brand"><span class="net" id="net" title="Connexion"></span><b>Régie</b><span class="sub">Concert de Noël</span></div>
+  <div class="stats">
+    <div class="stat pub"><small>Connectés</small><b id="pub">—</b></div>
+    <div class="stat clock"><small>Heure</small><b id="clock">--:--:--</b></div>
+  </div>
+</header>
 <div class="err" id="err" hidden></div>
-<div class="cur"><small>Sur les téléphones</small><b id="curT">—</b></div>
-<div class="btns"><button id="prevB" aria-label="Chant précédent">◀</button><button id="nextB">Chant suivant ▶</button></div>
-<div class="modes"><button id="sayB">Saynète en cours</button><button id="accB">Accueil</button></div>
-<button class="lock" id="lockB"></button>
-<p class="help" id="help"></p>
-<button class="alt" id="altB"></button>
-<h2>Les chants</h2>
-<ol id="list"></ol>
-<button class="reset" id="resetB">Avant le concert (rien d’affiché)</button>
+
+<main class="wrap">
+  <section class="card air" id="air">
+    <div class="head"><span class="tag" id="tag">—</span><div class="chrono"><b id="tStep">--:--</b><small>sur cette étape</small></div></div>
+    <div class="now" id="curT">—</div>
+    <div class="kind" id="curK"></div>
+    <div class="meta"><span>Concert : <b id="tConcert">pas commencé</b></span></div>
+  </section>
+  <section class="card next"><span class="lbl">À suivre</span><b id="nxT">—</b></section>
+  <div class="ctrl"><button id="prevB" aria-label="Étape précédente">◀<small>Précédent</small></button><button id="nextB">Suivant ▶<small>Espace · →</small></button></div>
+  <div class="modes"><button id="sayB">Saynète</button><button id="accB">Accueil</button></div>
+
+  <section class="card run" id="run">
+    <div class="lbl"><span>Conducteur</span><span id="pos"></span></div>
+    <ol id="list"></ol>
+  </section>
+
+  <aside class="side">
+    <div class="card lockc">
+      <span class="lbl">Écran verrouillé</span>
+      <button class="wide gold" id="lockB"></button>
+      <p id="help"></p>
+      <button class="link" id="altB"></button>
+    </div>
+    <div class="card keys">
+      <span class="lbl">Raccourcis clavier</span>
+      <dl>
+        <dt><kbd>Espace</kbd> <kbd>→</kbd></dt><dd>Suivant</dd>
+        <dt><kbd>←</kbd></dt><dd>Précédent</dd>
+        <dt><kbd>S</kbd></dt><dd>Saynète</dd>
+        <dt><kbd>A</kbd></dt><dd>Accueil</dd>
+      </dl>
+      <p>Une télécommande de présentation (boutons page suivante / précédente) fonctionne aussi.</p>
+    </div>
+    <div class="card">
+      <span class="lbl">Fin de soirée</span>
+      <button class="wide danger" id="resetB">Avant le concert (rien d’affiché)</button>
+      <p>Toucher une ligne du conducteur deux fois pour y aller directement.</p>
+    </div>
+  </aside>
+</main>
 <audio id="au" playsinline></audio>
 
 <script src="noel/programme.js"></script>
-<script>
-/* Lien avec le direct du concert (worker.js) : appelle onEtat({i, n}) à chaque changement d'étape.
-   WebSocket, avec reconnexion ; à défaut, interrogation toutes les 15 s. */
-/* Codage de l'état i : -1 = rien (avant le concert), 0 = accueil, 1 à 99 = chant n° i,
-   100 + n = saynète après le chant n (100 = avant le 1er chant). */
-window.etatDe = i => (i === 0 ? { accueil: true } : i >= 1 && i < 100 ? { chant: i } : i >= 100 ? { saynete: true, apres: i - 100 } : {});
-// début du concert : mercredi 2 décembre 2026, 20 h 30 (heure de Paris)
-window.DEBUT_CONCERT = Date.parse('2026-12-02T20:30:00+01:00');
-
-window.liveConnect = function (onEtat) {
-  const base = location.origin;
-  let ws = null, retry = 1000, poll = null, last = null;
-  const got = e => { if (typeof e.i === 'number') { last = e; onEtat(e); } };
-  const fetchEtat = () => fetch(base + '/live/etat', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(e => e && got(e)).catch(() => {});
-  function open() {
-    if (ws && ws.readyState <= 1) return;
-    try { ws = new WebSocket(base.replace(/^http/, 'ws') + '/live/ws'); } catch { return later(); }
-    ws.onmessage = m => { try { got(JSON.parse(m.data)); } catch {} };
-    ws.onopen = () => { retry = 1000; clearInterval(poll); poll = null; };
-    ws.onclose = later;
-  }
-  function later() {
-    ws = null;
-    if (!poll) { fetchEtat(); poll = setInterval(fetchEtat, 15000); }
-    setTimeout(open, retry);
-    retry = Math.min(retry * 2, 30000);
-  }
-  // téléphone sorti de veille : on se remet à jour tout de suite
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { fetchEtat(); open(); } });
-  setInterval(() => { if (ws && ws.readyState === 1) ws.send('ping'); }, 50000);
-  open();
-  return { get: () => last, refresh: fetchEtat };
-};
-</script>
 <script>
 (() => {
   const $ = id => document.getElementById(id), au = $('au'), N = NOEL.length;
   // le code est dans l'adresse après « # » (jamais envoyé ailleurs qu'au serveur du site)
   const K = new URLSearchParams(location.hash.slice(1)).get('k') || '';
-  let cur = -1, sending = false, want = null, lockOn = false, lastAct = '';
 
-  // ordre de la soirée : S = saynète (100 + n° du chant qui la précède), puis les chants
+  // état : -1 = rien, 0 = accueil, 1 à 99 = chant, 100 + n = saynète après le chant n (même codage que paroles/live.js)
+  const etatDe = i => (i === 0 ? { accueil: true } : i >= 1 && i < 100 ? { chant: i } : i >= 100 ? { saynete: true, apres: i - 100 } : {});
   const S = n => 100 + n;
   const PLAYLIST = [S(0), 1, S(1), 2, 3, S(3), 4, 5, S(5), 6, 7, S(7), 8, S(8), 9, S(9), 10, 11];
-  const dernier = i => { const e = etatDe(i); return e.chant || e.apres || 0; };   // dernier chant atteint
+  const dernier = i => { const e = etatDe(i); return e.chant || e.apres || 0; };
   function nextOf(i) {
     const k = PLAYLIST.indexOf(i);
     if (k >= 0) return PLAYLIST[Math.min(k + 1, PLAYLIST.length - 1)];
@@ -118,35 +204,74 @@ window.liveConnect = function (onEtat) {
   const titre = n => `${n}. ${NOEL[n - 1].titre}`;
   function name(i) {
     const e = etatDe(i);
-    if (e.chant) return titre(e.chant);
-    if (e.saynete) return 'Saynète';
-    if (e.accueil) return 'Accueil · « Bienvenue »';
-    return 'Rien (avant le concert)';
+    return e.chant ? titre(e.chant) : e.saynete ? 'Saynète' : e.accueil ? 'Accueil' : 'Rien d’affiché';
+  }
+  function kind(i) {
+    const e = etatDe(i);
+    if (e.chant) return `Chant ${e.chant} sur ${N} · paroles affichées chez le public`;
+    if (e.saynete) return e.apres ? `Après « ${NOEL[e.apres - 1].titre} » · le public voit « Saynète en cours »` : 'Avant le premier chant · le public voit « Saynète en cours »';
+    if (e.accueil) return 'Le public voit « Bienvenue » et le compte à rebours';
+    return 'Avant le concert · le public voit seulement la liste des chants';
   }
 
+  let cur = -1, t0 = null, d0 = null, skew = 0, sending = false, want = null, lockOn = false, lastAct = '', armed = null, armT = 0;
+  const now = () => Date.now() + skew;   // heure du serveur
+  const z = n => String(n).padStart(2, '0');
+  const dur = ms => { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600); return (h ? h + ':' + z(Math.floor(s / 60) % 60) : z(Math.floor(s / 60))) + ':' + z(s % 60); };
+
   function render() {
-    const e = etatDe(cur);
+    const e = etatDe(cur), k = PLAYLIST.indexOf(cur), nx = nextOf(cur);
     $('curT').textContent = name(cur);
-    $('list').innerHTML = PLAYLIST.map(i => (i >= 100
-      ? `<li><button data-i="${i}" class="sy${i === cur ? ' on' : ''}"><span>✦</span><span>Saynète</span></button></li>`
-      : `<li><button data-i="${i}" class="${i === cur ? 'on' : ''}"><span>${i}</span><span>${NOEL[i - 1].titre}</span></button></li>`)).join('');
+    $('curK').textContent = kind(cur);
+    $('tag').className = 'tag' + (cur > 0 ? ' live' : e.accueil ? ' acc' : '');
+    $('tag').textContent = cur > 0 ? 'À l’antenne' : e.accueil ? 'Accueil' : 'Hors antenne';
+    $('nxT').textContent = nx === cur ? 'Fin du conducteur' : name(nx);
+    $('pos').textContent = k >= 0 ? `${k + 1} / ${PLAYLIST.length}` : `${PLAYLIST.length} étapes`;
+    const nk = PLAYLIST.indexOf(nx);
+    $('list').innerHTML = PLAYLIST.map((i, j) => {
+      const cls = [i >= 100 ? 'sy' : '', j < k ? 'done' : '', i === cur ? 'on' : '', j === nk && nx !== cur ? 'nx' : '', i === armed ? 'arm' : ''].filter(Boolean).join(' ');
+      const st = i === armed ? 'Toucher pour lancer' : i === cur ? 'En cours' : j === nk && nx !== cur ? 'À suivre' : j < k ? 'Passé' : '';
+      return `<li><button data-i="${i}" class="${cls}"><span class="n">${i >= 100 ? '✦' : i}</span><span class="t">${i >= 100 ? 'Saynète' : NOEL[i - 1].titre}</span><span class="st">${st}</span></button></li>`;
+    }).join('');
     $('prevB').disabled = prevOf(cur) === cur;
-    $('nextB').disabled = nextOf(cur) === cur;
+    $('nextB').disabled = nx === cur;
     $('sayB').className = e.saynete ? 'on' : ''; $('accB').className = e.accueil ? 'on' : '';
     $('resetB').disabled = cur < 0;
-    if ('mediaSession' in navigator) {
+    centre();
+    if (lockOn && 'mediaSession' in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: name(cur),
-        artist: '⏭ ' + (nextOf(cur) === cur ? 'fin' : name(nextOf(cur))),
-        album: 'Télécommande · Concert de Noël',
+        title: name(cur), artist: 'À suivre : ' + (nx === cur ? 'fin' : name(nx)), album: 'Régie · Concert de Noël',
         artwork: [{ src: new URL('noel/pochette-512.jpg', location.href).href, sizes: '512x512', type: 'image/jpeg' }],
       });
       handlers();
     }
+    tick();
   }
+  // conducteur : garde la ligne en cours au milieu (tablette / ordinateur)
+  let lastCentre = null;
+  function centre() {
+    if (lastCentre === cur || !matchMedia('(min-width: 760px)').matches) return;
+    lastCentre = cur;
+    const el = $('list').querySelector('.on'), run = $('run');
+    if (el) run.scrollTo({ top: el.offsetTop - run.clientHeight / 2 + el.offsetHeight / 2, behavior: 'smooth' });
+  }
+  function tick() {
+    const d = new Date(now());
+    $('clock').textContent = `${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`;
+    $('tStep').textContent = t0 && cur >= 0 ? dur(now() - t0) : '--:--';
+    $('tConcert').textContent = d0 ? dur(now() - d0) : 'pas commencé';
+  }
+  setInterval(tick, 250);
+
   // envoi au serveur ; les appuis rapides sont regroupés, le dernier gagne
   async function send(i) {
-    cur = i; render(); want = i;
+    if (i === cur) return;
+    disarm();
+    cur = i; t0 = now(); if (i > 0 && !d0) d0 = now(); if (i === -1) d0 = null;
+    render();
+    $('air').classList.remove('flash'); void $('air').offsetWidth; $('air').classList.add('flash');
+    try { navigator.vibrate && navigator.vibrate(12); } catch {}
+    want = i;
     if (sending) return;
     sending = true;
     while (want !== null) {
@@ -155,45 +280,85 @@ window.liveConnect = function (onEtat) {
         const r = await fetch('/live/etape', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ k: K, i: v }) });
         const j = await r.json();
         if (!r.ok) throw new Error(j.error || r.status);
-        $('err').hidden = true; status(true, j.n);
+        $('err').hidden = true;
+        if (want === null) apply(j);
       } catch (e) { $('err').textContent = 'Non envoyé : ' + e.message + '. Réessayez.'; $('err').hidden = false; }
     }
     sending = false;
   }
-  const status = (ok, n) => { $('st').className = 'st' + (ok ? ' ok' : ''); $('stT').textContent = ok ? `${n ?? '?'} connecté${n > 1 ? 's' : ''}` : 'hors ligne'; };
-  let lastSkip = 0;
-  const next = src => { if (Date.now() - lastSkip < 700) return; lastSkip = Date.now(); lastAct = src; send(nextOf(cur)); lockUI(); };
-  const prev = src => { if (Date.now() - lastSkip < 700) return; lastSkip = Date.now(); lastAct = src; send(prevOf(cur)); lockUI(); };
+  function apply(e) {
+    if (typeof e.s === 'number') skew = e.s - Date.now();
+    if (typeof e.n === 'number') $('pub').textContent = e.n;
+    if (sending || want !== null) return;
+    const changed = e.i !== cur;
+    cur = e.i; t0 = e.t; d0 = e.d;
+    if (changed) render(); else tick();
+  }
 
-  $('nextB').onclick = () => send(nextOf(cur));
-  $('prevB').onclick = () => send(prevOf(cur));
-  $('sayB').onclick = () => send(100 + dernier(cur));
-  $('accB').onclick = () => send(0);
-  $('resetB').onclick = () => { if (confirm('Revenir à « avant le concert » ? Plus rien ne sera affiché comme en cours.')) send(-1); };
-  $('list').onclick = e => { const b = e.target.closest('button'); if (b && confirm('Passer à « ' + name(+b.dataset.i) + ' » ?')) send(+b.dataset.i); };
+  // navigation
+  let lastNav = 0;
+  const next = src => { if (Date.now() - lastNav < 600) return; lastNav = Date.now(); if (src) lastAct = src, lockUI(); send(nextOf(cur)); };
+  const prev = src => { if (Date.now() - lastNav < 600) return; lastNav = Date.now(); if (src) lastAct = src, lockUI(); send(prevOf(cur)); };
+  const blur = () => document.activeElement && document.activeElement.blur && document.activeElement.blur();
+  $('nextB').onclick = () => { blur(); next(); };
+  $('prevB').onclick = () => { blur(); prev(); };
+  $('sayB').onclick = () => { blur(); send(100 + dernier(cur)); };
+  $('accB').onclick = () => { blur(); send(0); };
+  // aller directement à une ligne : deux touchers (évite les fausses manœuvres)
+  function disarm() { if (armed === null) return; armed = null; clearTimeout(armT); render(); }
+  $('list').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const i = +b.dataset.i; blur();
+    if (i === cur) return;
+    if (armed === i) return send(i);
+    armed = i; clearTimeout(armT); armT = setTimeout(disarm, 3000); render();
+  };
+  let resetArm = 0;
+  $('resetB').onclick = () => {
+    blur();
+    if (resetArm) { clearTimeout(resetArm); resetArm = 0; $('resetB').classList.remove('arm'); $('resetB').textContent = 'Avant le concert (rien d’affiché)'; return send(-1); }
+    $('resetB').classList.add('arm'); $('resetB').textContent = 'Confirmer : plus rien d’affiché';
+    resetArm = setTimeout(() => { resetArm = 0; $('resetB').classList.remove('arm'); $('resetB').textContent = 'Avant le concert (rien d’affiché)'; }, 3000);
+  };
+  // clavier et télécommande de présentation
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if ([' ', 'ArrowRight', 'ArrowDown', 'PageDown'].includes(k)) { e.preventDefault(); if (!e.repeat) next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); if (!e.repeat) prev(); }
+    else if ((k === 's' || k === 'S') && !e.repeat) send(100 + dernier(cur));
+    else if ((k === 'a' || k === 'A') && !e.repeat) send(0);
+    else if (k === 'Escape') disarm();
+  });
 
-  // écran verrouillé : un long son silencieux fait apparaître les commandes ⏮ ⏭ du téléphone
+  // garder l'écran allumé pendant la régie
+  let wake = null;
+  async function keepAwake() { try { if ('wakeLock' in navigator && !document.hidden && !wake) { wake = await navigator.wakeLock.request('screen'); wake.addEventListener('release', () => { wake = null; }); } } catch {} }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) keepAwake(); });
+  addEventListener('pointerdown', keepAwake);
+  keepAwake();
+
+  // ——— écran verrouillé du téléphone : un long son silencieux fait apparaître ⏮ ⏭ ———
   const DUREE = 600;
   const SILENCE = (() => { const n = 8000 * DUREE, b = new DataView(new ArrayBuffer(44 + n)), w = (o, t) => [...t].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0)));
     w(0, 'RIFF'); b.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 8000, true); b.setUint32(28, 8000, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true); w(36, 'data'); b.setUint32(40, n, true);
     for (let i = 0; i < n; i++) b.setUint8(44 + i, 128);
     return URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); })();
-  // deux façons d'afficher les commandes sur l'écran verrouillé :
-  // « pistes » = ⏮ ⏭ (piste précédente / suivante), « sauts » = boutons ±10 s détournés en précédent / suivant
+  // « pistes » = ⏮ ⏭ ; « sauts » = boutons ±10 s détournés en précédent / suivant (secours)
   let mode = 'pistes';
   try { mode = localStorage.getItem('telecommande-mode') || 'pistes'; } catch {}
   function lockUI() {
-    $('lockB').className = 'lock' + (lockOn ? ' on' : '');
-    $('lockB').textContent = lockOn ? '✓ Commandes sur l’écran verrouillé activées' : 'Activer les commandes sur l’écran verrouillé';
-    const quoi = mode === 'sauts' ? '« +10 s » = chant suivant, « −10 s » = précédent.' : '⏭ = chant suivant, ⏮ = précédent.';
-    $('help').textContent = lockOn ? 'Verrouillez le téléphone : ' + quoi + (lastAct ? ' Dernière commande reçue : ' + lastAct + '.' : '') : 'À activer avant le concert. Laissez cette page ouverte.';
-    $('altB').textContent = mode === 'sauts' ? 'Revenir aux boutons ⏮ ⏭' : '⏭ grisé sur l’écran verrouillé ? Utiliser les boutons ±10 s à la place';
+    $('lockB').className = 'wide gold' + (lockOn ? ' on' : '');
+    $('lockB').textContent = lockOn ? '✓ Commandes actives' : 'Activer les commandes';
+    const quoi = mode === 'sauts' ? '« +10 s » = suivant, « −10 s » = précédent.' : '⏭ = suivant, ⏮ = précédent.';
+    $('help').textContent = lockOn ? 'Verrouillez le téléphone : ' + quoi + (lastAct ? ' Dernière commande : ' + lastAct + '.' : '') : 'Pour passer les étapes téléphone verrouillé. Laissez cette page ouverte.';
+    $('altB').textContent = mode === 'sauts' ? 'Revenir aux boutons ⏮ ⏭' : '⏭ grisé ? Utiliser les boutons ±10 s';
   }
   $('altB').onclick = () => {
     mode = mode === 'sauts' ? 'pistes' : 'sauts';
     try { localStorage.setItem('telecommande-mode', mode); } catch {}
     lockUI(); handlers();
-    if (lockOn) { au.pause(); lockOn = false; setTimeout(() => $('lockB').click(), 300); }   // on relance pour qu'iOS relise les commandes
+    if (lockOn) { au.pause(); lockOn = false; setTimeout(() => $('lockB').click(), 300); }   // relance pour qu'iOS relise les commandes
   };
   let startedAt = 0, lastT = 0, mine = false;
   $('lockB').onclick = () => {
@@ -202,8 +367,7 @@ window.liveConnect = function (onEtat) {
   };
   const resync = () => { lastT = au.currentTime; startedAt = Date.now() - lastT * 1000; };
   const restart = () => { mine = true; au.currentTime = 0; resync(); au.play().catch(() => {}); setTimeout(() => { mine = false; resync(); }, 400); };
-  // secours : certains iPhone font « +10 s / −10 s » (ou sautent à la fin) au lieu d'appeler
-  // « piste suivante / précédente » : un saut en avant = ⏭, un saut en arrière = ⏮.
+  // secours : si le téléphone saute dans la piste au lieu d'appeler « suivant / précédent »
   function watch() {
     if (!lockOn || mine) return;
     const t = au.currentTime, attendu = (Date.now() - startedAt) / 1000;
@@ -222,31 +386,50 @@ window.liveConnect = function (onEtat) {
       on('nexttrack', null); on('previoustrack', null);
       on('seekforward', () => next('+10 s')); on('seekbackward', () => prev('−10 s'));
     } else {
-      // iOS n'affiche ⏮ ⏭ que si aucune commande de saut n'est déclarée
-      on('seekbackward', null); on('seekforward', null);
-      on('nexttrack', () => next('⏭')); on('previoustrack', () => prev('⏮'));
+      on('seekbackward', null); on('seekforward', null);   // iOS n'affiche ⏮ ⏭ que sans commandes de saut
+      on('previoustrack', () => prev('⏮'));
     }
-    // Ne JAMAIS toucher à « skipad » ni « nextslide » : dans Safari ils pilotent le même bouton ⏭ que
-    // « nexttrack », et les mettre à null éteignait ⏭ sur l'écran verrouillé.
+    // Ne JAMAIS toucher à « skipad » ni « nextslide » : dans Safari ils partagent le bouton ⏭
+    // avec « nexttrack », et les mettre à null éteint ⏭ sur l'écran verrouillé.
     on('seekto', null);
     on('play', () => au.play()); on('pause', () => {});   // « pause » ne coupe pas la télécommande
-    if (mode !== 'sauts') on('nexttrack', () => next('⏭'));   // redéclaré en dernier, par sécurité
+    if (mode !== 'sauts') on('nexttrack', () => next('⏭'));
     if (lockOn) {
       try { ms.playbackState = 'playing'; } catch {}
       try { ms.setPositionState({ duration: DUREE, playbackRate: 1, position: Math.min(au.currentTime || 0, DUREE) }); } catch {}
     }
   }
-  // Safari oublie les commandes déclarées avant que la page soit « en lecture » ou quand la lecture
-  // redémarre : on les redéclare au démarrage, puis régulièrement, et à chaque changement d'écran.
+  // Safari oublie les commandes déclarées avant la lecture ou quand elle redémarre : on les redéclare
   au.addEventListener('playing', () => { handlers(); setTimeout(handlers, 500); setTimeout(handlers, 1500); });
   setInterval(() => { if (lockOn) handlers(); }, 2000);
   document.addEventListener('visibilitychange', handlers);
-  window.addEventListener('pageshow', handlers);
-  handlers();
+  addEventListener('pageshow', handlers);
 
-  if (!K) { $('err').textContent = 'Adresse incomplète : utilisez le lien de télécommande complet (avec #k=…).'; $('err').hidden = false; }
-  liveConnect(e => { if (!sending && want === null) { cur = e.i; render(); } status(true, e.n); });
-  window.addEventListener('offline', () => status(false));
+  // ——— lien avec le serveur : WebSocket, secours par interrogation toutes les 5 s ———
+  const net = ok => { $('net').className = 'net' + (ok ? ' ok' : ''); $('net').title = ok ? 'Connecté' : 'Hors ligne'; if (!ok) $('pub').textContent = '—'; };
+  (function connect() {
+    let ws = null, retry = 1000, poll = null;
+    const fetchEtat = () => fetch('/live/etat', { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(e => { if (e) { apply(e); net(true); } }).catch(() => net(false));
+    function open() {
+      if (ws && ws.readyState <= 1) return;
+      try { ws = new WebSocket(location.origin.replace(/^http/, 'ws') + '/live/ws'); } catch { return later(); }
+      ws.onmessage = m => { try { const e = JSON.parse(m.data); if (typeof e.i === 'number') apply(e); } catch {} };
+      ws.onopen = () => { retry = 1000; clearInterval(poll); poll = null; net(true); };
+      ws.onclose = () => { net(false); later(); };
+    }
+    function later() {
+      ws = null;
+      if (!poll) { fetchEtat(); poll = setInterval(fetchEtat, 5000); }
+      setTimeout(open, retry); retry = Math.min(retry * 2, 15000);
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { fetchEtat(); open(); } });
+    addEventListener('online', () => { retry = 1000; open(); });
+    addEventListener('offline', () => net(false));
+    setInterval(() => { if (ws && ws.readyState === 1) ws.send('ping'); }, 30000);
+    open();
+  })();
+
+  if (!K) { $('err').textContent = 'Adresse incomplète : utilisez le lien de régie complet (avec #k=…).'; $('err').hidden = false; }
   lockUI(); render();
 })();
 </script>
