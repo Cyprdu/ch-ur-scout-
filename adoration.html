@@ -27,39 +27,23 @@ a { color: inherit; }
 button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
 :focus-visible { outline: 1.5px solid var(--or); outline-offset: 3px; }
 
-/* ---------- Scène en relief : lueur, rayons, titre, ostensoir détouré, flammes, poussières ---------- */
-.hero { position: relative; overflow: hidden; display: grid; justify-items: center; background: radial-gradient(80% 60% at 50% 42%, #140f08, #000 70%); }
-.stage { width: min(100vw, 66.65svh); perspective: 1000px; }
+/* ---------- En-tête sobre : le titre de l'affiche derrière l'ostensoir détouré, un léger relief ---------- */
+.hero { --w: min(100vw, 66.65svh); position: relative; overflow: hidden; display: grid; justify-items: center; height: min(58svh, calc(var(--w) * .93)); background: radial-gradient(60% 75% at 50% 60%, #110c07, #000 70%); }
+.stage { width: var(--w); perspective: 1200px; }
 .frame { position: relative; aspect-ratio: 1333 / 2000; container-type: inline-size; transform-style: preserve-3d;
-  transform: translate3d(0, calc(var(--s, 0) * .12px), 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
 .frame > * { position: absolute; }
-.amb { inset: -12%; width: 124%; height: 124%; object-fit: cover; filter: blur(36px) saturate(1.3); opacity: .5; transform: translateZ(-260px) scale(1.3); }
-.rays { left: 49.1%; top: 39%; width: 150cqw; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; mix-blend-mode: screen; opacity: calc(.9 - var(--s, 0) / 900);
-  background: repeating-conic-gradient(from 0deg, rgba(255, 214, 140, .11) 0deg 2.5deg, transparent 2.5deg 11deg);
-  -webkit-mask: radial-gradient(closest-side, #000 8%, rgba(0, 0, 0, .55) 32%, transparent 72%); mask: radial-gradient(closest-side, #000 8%, rgba(0, 0, 0, .55) 32%, transparent 72%);
-  transform: translateZ(-140px) scale(1.14); animation: turn 120s linear infinite; }
-.halo { left: 49.1%; top: 39%; width: 70cqw; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 220, 150, .30), rgba(255, 190, 90, .08) 55%, transparent); transform: translateZ(-60px) scale(1.06); animation: breathe 7s ease-in-out infinite; }
-@keyframes turn { to { rotate: 360deg; } }
-@keyframes breathe { 50% { opacity: .55; } }
-.ttl { --f: 13.8cqw; --x: 18%; left: 0; right: 0; top: 9.5%; transform: translateZ(-50px) scale(1.05) translateY(calc(var(--s, 0) * -.25px)); }
+.halo { left: 49.1%; top: 39%; width: 80cqw; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 215, 140, .14), transparent); transform: translateZ(-90px) scale(1.08); }
+.ttl { --f: 13.8cqw; --x: 18%; left: 0; right: 0; top: 9.5%; transform: translateZ(-60px) scale(1.05) translateY(calc(var(--s, 0) * .2px)); }
 /* écran large : titre plus grand, centré au-dessus de l'ostensoir (la croix passe devant, comme sur l'affiche) */
-@media (min-aspect-ratio: 1/1) { .ttl { --f: min(8.5vw, 15svh); --x: calc(50% - var(--f) * 2.44); top: 6%; } }
+@media (min-aspect-ratio: 1/1) { .ttl { --f: min(8.5vw, 13svh); --x: calc(50% - var(--f) * 2.44); top: 6%; } }
 .ttl h1 { position: relative; width: max-content; margin: 0 0 0 var(--x); font-weight: 200; font-size: var(--f); line-height: 1; letter-spacing: .01em; }
 .ttl h1::after { content: ''; position: absolute; left: calc(100% + .14em); top: 58%; width: 100vw; height: 1px; background: currentColor; }
 .ttl p { position: relative; width: max-content; margin: calc(var(--f) * .09) 0 0 calc(var(--x) + var(--f) * .62); font-weight: 300; font-size: calc(var(--f) * .34); letter-spacing: .015em; }
 .ttl p::before { content: ''; position: absolute; right: calc(100% + .7em); top: 55%; width: 100vw; height: 1px; background: currentColor; }
-.cut { inset: 0; width: 100%; height: 100%; transform: translateZ(0); filter: drop-shadow(0 0 30px rgba(255, 196, 110, .10)); }
-.flame { width: 7cqw; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 226, 160, .75), rgba(255, 170, 70, .2) 45%, transparent); mix-blend-mode: screen; transform: translateZ(8px); animation: flick 2.8s ease-in-out infinite; }
-@keyframes flick { 0%, 100% { opacity: .85; scale: 1; } 23% { opacity: .55; scale: .9; } 41% { opacity: 1; scale: 1.08; } 67% { opacity: .7; scale: .95; } }
-.mote { width: 3px; height: 3px; border-radius: 50%; background: #ffdca0; box-shadow: 0 0 6px 1px rgba(255, 200, 120, .7); opacity: 0; animation: rise linear infinite; }
-@keyframes rise { 0% { opacity: 0; translate: 0 0; } 15% { opacity: .8; } 85% { opacity: .5; } 100% { opacity: 0; translate: var(--dx) -38cqw; } }
-.hero::after { content: ''; position: absolute; inset: auto 0 0; height: 16%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
-.down { position: absolute; z-index: 2; left: 50%; bottom: 14px; translate: -50% 0; display: grid; justify-items: center; gap: 2px; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; text-decoration: none; color: var(--mut); }
-.down::after { content: ''; width: 1px; height: 26px; background: linear-gradient(var(--mut), transparent); animation: drop 2.4s ease-in-out infinite; transform-origin: top; }
-@keyframes drop { 0% { scale: 1 0; } 50% { scale: 1 1; } 100% { scale: 1 1; opacity: 0; } }
-@media (hover: none) { .frame { animation: sway 14s ease-in-out infinite; transition: none; } }
-@keyframes sway { 0%, 100% { rotate: 0 1 0 -2.2deg; } 50% { rotate: 0 1 0 2.2deg; } }
-@media (prefers-reduced-motion: reduce) { .frame, .rays, .halo, .flame, .down::after { animation: none !important; transform: none; } .ttl { transform: none; } .mote { display: none; } }
+.cut { inset: 0; width: 100%; height: 100%; }
+.hero::after { content: ''; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .frame { transform: none; transition: none; } .ttl { transform: translateZ(-60px) scale(1.05); } }
 
 /* ---------- Programme et lecteur (comme la page de Noël) ---------- */
 main { max-width: 760px; margin: 0 auto; padding: 8px 20px 0; position: relative; }
@@ -111,18 +95,15 @@ footer a { color: var(--txt); text-decoration: none; border-bottom: 1px solid va
 <body>
 <section class="hero" id="hero">
   <div class="stage"><div class="frame" id="frame">
-    <img class="amb" src="adoration/ambiance.webp" alt="">
-    <div class="rays" aria-hidden="true"></div>
     <div class="halo" aria-hidden="true"></div>
     <div class="ttl"><h1>Adoration</h1><p>Chœur Scout Adjuva Nos</p></div>
     <img class="cut" src="adoration/detoure-760.webp" srcset="adoration/detoure-760.webp 760w, adoration/detoure-1200.webp 1200w" sizes="(min-aspect-ratio: 2/3) 67svh, 100vw" width="1333" height="2000" alt="Un prêtre, les mains voilées, élève l’ostensoir doré dans la nuit, près d’un chandelier aux cierges allumés">
   </div></div>
-  <a class="down" href="#prog">Les chants</a>
 </section>
 
 <main id="prog">
   <p class="kicker">Les chants à préparer</p>
-  <p class="intro">Choisissez votre voix, ou le chœur entier. Vous pouvez verrouiller le téléphone&nbsp;: la musique continue.</p>
+  <p class="intro">Choisissez votre voix, ou le chœur entier. Le téléphone peut être verrouillé&nbsp;: la musique continue.</p>
   <div class="voices" id="voices" role="group" aria-label="Pupitre"></div>
   <button class="all" id="all"></button>
   <ol id="list"></ol>
@@ -141,28 +122,17 @@ footer a { color: var(--txt); text-decoration: none; border-bottom: 1px solid va
 
 <script>document.write(['chants.js', 'adoration/programme.js', 'adoration/pistes.js'].map(s => `<script src="${s}?${Date.now()}"><\/script>`).join(''))</script>
 <script>
-/* ---------- Relief : inclinaison au pointeur, défilement, flammes et poussières ---------- */
+/* ---------- Léger relief : inclinaison au pointeur (ordinateur) et parallaxe au défilement ---------- */
 (() => {
-  const frame = document.getElementById('frame'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // flammes des cierges (positions dans la photo 1333 × 2000)
-  [[14.5, 36.6], [16.2, 37.4], [18.3, 38.3], [19.7, 38.8], [23.6, 39.8]].forEach(([x, y], i) => {
-    const f = document.createElement('span'); f.className = 'flame'; f.setAttribute('aria-hidden', 'true');
-    f.style.cssText = `left:${x}%;top:${y}%;animation-delay:${-i * .7}s;animation-duration:${2.4 + i * .35}s`; frame.append(f);
-  });
-  if (calm) return;
-  // poussières dorées qui montent dans la lumière
-  for (let i = 0; i < 22; i++) {
-    const m = document.createElement('span'); m.className = 'mote'; m.setAttribute('aria-hidden', 'true');
-    const x = 30 + Math.random() * 42, y = 38 + Math.random() * 40, z = Math.round(Math.random() * 120 - 40);
-    m.style.cssText = `left:${x}%;top:${y}%;--dx:${(Math.random() * 16 - 8).toFixed(1)}cqw;transform:translateZ(${z}px);animation-duration:${9 + Math.random() * 10}s;animation-delay:${-Math.random() * 18}s`;
-    frame.append(m);
-  }
+  const frame = document.getElementById('frame');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (matchMedia('(hover: hover)').matches) {
-    addEventListener('pointermove', e => {
-      const r = frame.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      frame.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg'); frame.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
+    const hero = document.getElementById('hero');
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      frame.style.setProperty('--ry', (x * 5).toFixed(2) + 'deg'); frame.style.setProperty('--rx', (-y * 3).toFixed(2) + 'deg');
     }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => { frame.style.setProperty('--ry', '0deg'); frame.style.setProperty('--rx', '0deg'); });
+    hero.addEventListener('pointerleave', () => { frame.style.setProperty('--ry', '0deg'); frame.style.setProperty('--rx', '0deg'); });
   }
   let raf = 0;
   addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; frame.style.setProperty('--s', Math.min(scrollY, innerHeight).toFixed(0)); }); }, { passive: true });
