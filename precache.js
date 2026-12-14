@@ -1,5 +1,5 @@
 self.PRECACHE = {
-"adoration.html": "868169abf0",
+"adoration.html": "ccdaeb4b47",
 "adoration/affiche.jpg": "a7153e8f7c",
 "adoration/detoure-1200.webp": "de0cea9360",
 "adoration/detoure-760.webp": "d29f231200",
