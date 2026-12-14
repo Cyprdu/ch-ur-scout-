@@ -1,8 +1,10 @@
 self.PRECACHE = {
-"adoration.html": "c02f9e3514",
+"adoration.html": "743e4eeed0",
 "adoration/affiche.jpg": "a7153e8f7c",
-"adoration/photo-1100.webp": "f132a65785",
-"adoration/photo-640.webp": "2979405ddb",
+"adoration/ambiance.webp": "cbaf09b589",
+"adoration/detoure-1200.webp": "de0cea9360",
+"adoration/detoure-760.webp": "d29f231200",
+"adoration/pistes.js": "929c0ae020",
 "adoration/pochette-512.jpg": "5d45073263",
 "adoration/programme.js": "7c2a47aed0",
 "adoration/vignette-128.webp": "e974973fd3",
