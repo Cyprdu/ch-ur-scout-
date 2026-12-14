@@ -761,5 +761,42 @@ window.CHANTS = [
   },
   "video": true,
   "nPages": 4
+ },
+ {
+  "id": "solo-dios-basta",
+  "title": "Solo Dios basta ! (Dieu seul suffit)",
+  "authors": "Texte : d’après sainte Thérèse d’Avila — Musique : J.-B. du Jonchay",
+  "category": "Méditation et confiance",
+  "voices": [
+   "S",
+   "A",
+   "T",
+   "B"
+  ],
+  "tempo": {
+   "bpm": 52,
+   "unit": 0.375
+  },
+  "structure": {
+   "verses": 3,
+   "couplet": {
+    "*": [
+     [
+      0,
+      6
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      6,
+      9
+     ]
+    ]
+   }
+  },
+  "video": false,
+  "nPages": 1
  }
 ];
