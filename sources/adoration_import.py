@@ -53,7 +53,7 @@ def main(src):
         for n in files:
             if not n.lower().endswith('.mp3') or ' - ' not in n:
                 continue
-            voix = V.get(n[:-4].rsplit(' - ', 1)[1].strip())
+            voix = V.get(n[:-4].rsplit(' - ', 1)[1].split(',')[-1].strip())   # « Chœur, Alto » → Alto
             k = chant_of(os.path.relpath(os.path.join(dirpath, n), src))
             if voix and k:
                 found.setdefault(k, []).append((voix, os.path.join(dirpath, n)))
