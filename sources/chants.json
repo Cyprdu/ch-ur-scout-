@@ -782,5 +782,33 @@
         ]
       }
     }
+  },
+  {
+    "id": "ave-verum",
+    "file": "ave-verum",
+    "title": "Ave verum corpus",
+    "category": "Eucharistie",
+    "authors": "Hymne eucharistique (XIVe siècle)",
+    "voices": [
+      "S",
+      "A",
+      "T",
+      "B"
+    ],
+    "tempo": {
+      "bpm": 60,
+      "unit": 0.25
+    },
+    "structure": {
+      "verses": 1,
+      "couplet": {
+        "*": [
+          [
+            0,
+            47.0
+          ]
+        ]
+      }
+    }
   }
 ]

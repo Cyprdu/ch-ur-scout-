@@ -13,7 +13,10 @@
   const qs = new URLSearchParams(location.search);
   const id = qs.get('c');
   const meta = (window.CHANTS || []).find(s => s.id === id);
-  $('backBtn').innerHTML = icon('back') + '<span class="lbl">Chants</span>';
+  // Arrivée depuis la page d'un événement (ex. adoration.html) : le retour y ramène
+  const from = { adoration: ['adoration.html', 'Adoration'] }[qs.get('from')];
+  if (from) { $('backBtn').href = from[0]; $('backBtn').title = from[1]; }
+  $('backBtn').innerHTML = icon('back') + `<span class="lbl">${from ? from[1] : 'Chants'}</span>`;
   if (!meta) {
     $('scoreInner').innerHTML = '<div class="loading">Chant introuvable. <a href="index.html" style="color:var(--red)">Retour à la liste</a></div>';
     return;

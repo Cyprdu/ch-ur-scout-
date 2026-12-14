@@ -798,5 +798,34 @@ window.CHANTS = [
   },
   "video": false,
   "nPages": 1
+ },
+ {
+  "id": "ave-verum",
+  "title": "Ave verum corpus",
+  "category": "Eucharistie",
+  "authors": "Hymne eucharistique (XIVe siècle)",
+  "voices": [
+   "S",
+   "A",
+   "T",
+   "B"
+  ],
+  "tempo": {
+   "bpm": 60,
+   "unit": 0.25
+  },
+  "structure": {
+   "verses": 1,
+   "couplet": {
+    "*": [
+     [
+      0,
+      47.0
+     ]
+    ]
+   }
+  },
+  "video": false,
+  "nPages": 4
  }
 ];
