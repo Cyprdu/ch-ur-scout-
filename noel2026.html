@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noël 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/poppins-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/poppins-500.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+:root { --bg: #000; --card: #0d0c0b; --line: rgba(255, 255, 255, .15); --or: #d9b86c; --or2: #8a7546; --txt: #fff; --mut: #a8a49c; }
+* { box-sizing: border-box; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+[hidden] { display: none !important; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; color: var(--txt); font: 300 16px/1.55 Poppins, system-ui, sans-serif; overflow-x: hidden; padding-bottom: calc(190px + env(safe-area-inset-bottom)); }
+a { color: inherit; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+:focus-visible { outline: 1.5px solid var(--or); outline-offset: 3px; }
+
+header { max-width: 760px; margin: 0 auto; padding: 44px 20px 10px; }
+h1 { margin: 0; font-weight: 200; font-size: clamp(44px, 12vw, 68px); line-height: 1.05; }
+header p { margin: 6px 0 0; color: var(--or); }
+.sc { display: inline-block; margin-top: 9px; padding: 6px 14px; border: 1px solid var(--or2); border-radius: 99px; font-size: 13.5px; color: var(--or); text-decoration: none; }
+
+/* ---------- Programme et lecteur (comme la page de Noël) ---------- */
+main { max-width: 760px; margin: 0 auto; padding: 8px 20px 0; position: relative; }
+.voices { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; padding: 14px 0; background: var(--bg); }
+.voices button { min-height: 46px; border-radius: 99px; border: 1px solid var(--line); font-weight: 400; font-size: clamp(12.5px, 3.5vw, 15px); }
+.voices button[aria-pressed=true] { background: var(--txt); border-color: var(--txt); color: #000; font-weight: 500; }
+.all { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 50px; border-radius: 99px; border: 1px solid var(--or); color: var(--or); font-weight: 400; }
+.all:disabled { opacity: .4; cursor: default; }
+.all svg { width: 18px; height: 18px; fill: currentColor; }
+ol { list-style: none; margin: 8px 0 0; padding: 0; }
+.song { display: grid; grid-template-columns: 40px 1fr auto 48px; gap: 8px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 480px) { .song { grid-template-columns: 34px 1fr 48px; position: relative; } .song .links { position: absolute; right: 54px; bottom: 12px; } .song .links a { width: 34px; } .song .sc { white-space: nowrap; padding: 6px 12px; } }
+.num { font: 200 42px/1 Poppins, system-ui, sans-serif; color: var(--or); text-align: center; }
+.t { font-weight: 400; font-size: 17.5px; line-height: 1.3; text-align: left; display: block; width: 100%; }
+.t:disabled { cursor: default; }
+.m { font-size: 13px; color: var(--mut); }
+.alt { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.alt button { font-size: 13px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 99px; }
+.alt button.on { border-color: var(--or); color: var(--or); }
+.links { display: flex; margin-right: 2px; }
+.links a { width: 36px; height: 44px; display: grid; place-items: center; color: var(--mut); border-radius: 10px; }
+.links a:hover { color: var(--txt); }
+.links svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pl { width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--or); color: var(--or); display: grid; place-items: center; }
+.pl svg { width: 19px; height: 19px; fill: currentColor; }
+.pl:disabled { opacity: .3; cursor: default; }
+.song.on .pl { background: var(--or); color: #000; }
+.song.on .t { color: var(--or); }
+.bar { position: fixed; inset: auto 0 0; z-index: 5; background: rgba(8, 7, 6, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--or2); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
+.bar > div { max-width: 728px; margin: 0 auto; }
+.bar .now { display: flex; align-items: center; gap: 10px; }
+.bar .now > span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 400; font-size: 14.5px; }
+.bar button { width: 44px; height: 44px; display: grid; place-items: center; flex: none; border-radius: 50%; }
+.bar button.big { background: var(--or); color: #000; }
+.bar .now svg { width: 20px; height: 20px; fill: currentColor; }
+.bar .cov { width: 48px; height: 48px; border-radius: 8px; flex: none; }
+.seek { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--mut); font-variant-numeric: tabular-nums; }
+.seek input { flex: 1; min-width: 0; accent-color: var(--or); height: 24px; }
+.loops { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.bar .loops button { width: auto; height: 42px; border-radius: 99px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: var(--mut); }
+.bar .loops button[aria-pressed=true] { border-color: var(--or); color: #000; background: var(--or); }
+.loops svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<header><h1>Noël 2026</h1><p>Mes chants pour la messe</p></header>
+
+<main id="prog">
+  <div class="voices" id="voices" role="group" aria-label="Pupitre"></div>
+  <button class="all" id="all"></button>
+  <ol id="list"></ol>
+</main>
+
+<div class="bar" id="bar" hidden><div>
+  <div class="now"><span id="nowT"></span>
+    <button id="prev" aria-label="Chant précédent"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
+    <button id="pp" class="big" aria-label="Lecture / pause"></button>
+    <button id="next" aria-label="Chant suivant"><svg viewBox="0 0 24 24"><path d="M15.500 5H18v14h-2.500zM4 5v14l10.500-7z"/></svg></button></div>
+  <div class="seek"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span id="dur">0:00</span></div>
+  <div class="loops"><button id="l1"><svg viewBox="0 0 24 24"><path d="M17 2.500 20.500 6 17 9.500M3.500 11V9a3 3 0 0 1 3-3h14M7 21.500 3.500 18 7 14.500M20.500 13v2a3 3 0 0 1-3 3h-14"/></svg>Ce chant en boucle</button><button id="lA"><svg viewBox="0 0 24 24"><path d="M17 2.500 20.500 6 17 9.500M3.500 11V9a3 3 0 0 1 3-3h14M7 21.500 3.500 18 7 14.500M20.500 13v2a3 3 0 0 1-3 3h-14"/></svg>Tout en boucle</button></div>
+</div></div>
+<audio id="au" preload="metadata"></audio>
+
+<script>document.write(['noel2026/chants.js'].map(s => `<script src="${s}?${Date.now()}"><\/script>`).join(''))</script>
+<script>
+/* ---------- Lecteur voix par voix (même fonctionnement que la page de Noël) ---------- */
+(() => {
+  const $ = id => document.getElementById(id), au = $('au');
+  const NAMES = { Tutti: 'Toutes', S: 'Soprano', A: 'Alto', T: 'Ténor', B: 'Basse', S2: 'Soprano 2', Solo: 'Solo' };
+  const PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z"/></svg>', PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+  const DL = '<svg viewBox="0 0 24 24"><path d="M12 4v11M7.500 11 12 15.500 16.500 11M5 20h14"/></svg>', SC = '<svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg>';
+  const P = window.PISTES || {}, ALL = window.CHANTS || [];
+  const LIST = ALL.map(s => ({ id: s.id, titre: s.title, video: s.video }));
+  let voice = 'Tutti', loop = '';
+  try { voice = localStorage.getItem('noel2026-voix') || voice; loop = localStorage.getItem('noel2026-boucle') || ''; } catch {}
+  if (!['Tutti', 'S', 'A', 'T', 'B'].includes(voice)) voice = 'Tutti';
+  let cur = -1, curV = null;
+
+  // pistes proposées pour un chant et un pupitre ; sans pistes, l'enregistrement synchronisé sert pour « Chœur »
+  const tracks = (s, v) => {
+    const e = P[s.id];
+    if (!e) return v === 'Tutti' && s.video ? [{ v: 'Tutti', url: `chants/${s.id}/enregistrement.mp3` }] : [];
+    const keys = Object.keys(e.voices).filter(k => k === v || (v === 'S' && k === 'S2') || (k === 'Solo' && v !== 'Tutti')).sort((a, b) => (b === v) - (a === v));
+    if (!keys.includes(v)) return [];
+    return keys.map(k => ({ v: k, url: `noel2026/${s.id}-${k}.mp3` + '?' + e.voices[k] }));
+  };
+  const label = (s, k) => (k === 'S' && P[s.id] && P[s.id].voices.S2 ? 'Soprano 1' : NAMES[k] || '');
+
+  function render() {
+    $('voices').innerHTML = ['Tutti', 'S', 'A', 'T', 'B'].map(v => `<button data-v="${v}" aria-pressed="${v === voice}">${NAMES[v]}</button>`).join('');
+    const any = LIST.some(s => tracks(s, voice).length);
+    $('list').innerHTML = LIST.map((s, i) => {
+      const t = tracks(s, voice), on = i === cur, e = P[s.id], sel = on ? t.find(x => x.v === curV) || t[0] : t[0];
+      const info = on && loading ? 'Chargement…' : !sel ? (voice === 'Tutti' ? 'Enregistrement bientôt disponible' : 'Piste de la voix bientôt disponible') : sel.v === 'Tutti' ? 'Toutes les voix' : NAMES[sel.v] + ' en avant';
+      return `<li class="song${on ? ' on' : ''}" data-i="${i}"><span class="num" aria-hidden="true">${i + 1}</span>
+        <div><button class="t"${t.length ? '' : ' disabled'}><span class="sr">Chant n° ${i + 1} : </span>${s.titre}</button><span class="m">${info}</span><br><a class="sc" href="noel2026-partition.html?c=${s.id}${voice === 'Tutti' ? '' : '&v=' + voice}">Partition interactive</a>
+        ${t.length > 1 ? `<div class="alt">${t.map(x => `<button data-k="${x.v}" class="${on && x.v === sel.v ? 'on' : ''}">${label(s, x.v)}</button>`).join('')}</div>` : ''}</div>
+        <div class="links"><a href="noel2026/${s.id}/${s.id}.pdf" aria-label="Partition PDF de ${s.titre}" title="Partition PDF">${SC}</a>${sel ? `<a href="${sel.url}" download="${i + 1} - ${s.titre}${sel.v ? ' - ' + label(s, sel.v) : ''}.mp3" aria-label="Télécharger" title="Télécharger le MP3">${DL}</a>` : ''}</div>
+        <button class="pl"${t.length ? '' : ' disabled'} aria-label="Écouter ${s.titre}">${on && (loading ? wanted : !au.paused) ? PAUSE : PLAY}</button></li>`;
+    }).join('');
+    $('all').innerHTML = PLAY + 'Tout écouter dans l’ordre';
+    $('all').disabled = !any;
+    $('l1').setAttribute('aria-pressed', loop === '1'); $('lA').setAttribute('aria-pressed', loop === 'A');
+    au.loop = loop === '1' && !loading;
+    $('pp').innerHTML = (loading ? !wanted : au.paused) ? PLAY : PAUSE;
+  }
+  // L'hébergeur ne gère pas les lectures partielles (refusées par Safari) : la piste est chargée en entier.
+  const blobs = new Map(), ready = new Map();
+  const get = url => {
+    if (!blobs.has(url)) {
+      if (blobs.size > 5) { const [k, p] = blobs.entries().next().value; blobs.delete(k); ready.delete(k); p.then(u => { if (u !== au.src) URL.revokeObjectURL(u); }, () => {}); }
+      const p = fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(b => URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' })))
+        .then(u => { ready.set(url, u); return u; });
+      p.catch(() => blobs.delete(url));
+      blobs.set(url, p);
+    }
+    else { const p = blobs.get(url); blobs.delete(url); blobs.set(url, p); }
+    return blobs.get(url);
+  };
+  // court silence joué dans le geste : iOS autorise ensuite la lecture une fois la piste chargée
+  const SILENCE = (() => { const n = 800, b = new DataView(new ArrayBuffer(44 + n)), w = (o, t) => [...t].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0)));
+    w(0, 'RIFF'); b.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 8000, true); b.setUint32(28, 8000, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true); w(36, 'data'); b.setUint32(40, n, true);
+    for (let i = 0; i < n; i++) b.setUint8(44 + i, 128);
+    return URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); })();
+  let ticket = 0, unlocked = false, loading = false, wanted = false;
+  async function load(url, at, play) {
+    const t = ++ticket;
+    let src = ready.get(url);
+    wanted = play;
+    if (!src) {
+      loading = true;
+      au.loop = false;
+      if (play && !unlocked) { unlocked = true; au.src = SILENCE; au.play().catch(() => {}); } else au.pause();
+      try { src = await get(url); } catch { if (t === ticket) { loading = false; $('nowT').textContent = 'Chargement impossible : vérifiez la connexion'; render(); } return; }
+      if (t !== ticket) return;
+    }
+    if (play) unlocked = true;
+    loading = false;
+    au.src = src;
+    if (at) au.addEventListener('loadedmetadata', () => { if (t === ticket) au.currentTime = at; }, { once: true });
+    if (wanted) au.play().catch(() => {});
+    render();
+    ahead();
+  }
+  function ahead() { const n = cur < 0 ? -1 : follow(1); if (n >= 0) get(tracks(LIST[n], voice)[0].url).catch(() => {}); }
+  function start(i, k, at = 0, play = true) {
+    const s = LIST[i], t = tracks(s, voice), x = t.find(x => x.v === k) || t[0];
+    if (!x) return;
+    cur = i; curV = x.v;
+    load(x.url, at, play);
+    $('bar').hidden = false;
+    const name = `${i + 1}. ` + s.titre + (x.v ? ' · ' + label(s, x.v) : '');
+    $('nowT').textContent = name;
+    if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: name, artist: 'Messe de Noël', album: 'Noël 2026' });
+    render();
+  }
+  const toggle = () => (loading ? (wanted = !wanted, render()) : au.paused ? au.play().catch(() => {}) : au.pause());
+  function follow(d) {
+    for (let n = 1, i = cur; n <= LIST.length; n++) {
+      i += d;
+      if (i < 0 || i >= LIST.length) { if (loop !== 'A') return -1; i = (i + LIST.length) % LIST.length; }
+      if (tracks(LIST[i], voice).length) return i;
+    }
+    return -1;
+  }
+  const step = d => { const i = follow(d); if (i >= 0) start(i); };
+  const setLoop = v => { loop = loop === v ? '' : v; try { localStorage.setItem('noel2026-boucle', loop); } catch {} render(); if (!loading) ahead(); };
+  $('l1').onclick = () => setLoop('1'); $('lA').onclick = () => setLoop('A');
+  $('all').onclick = () => { if (loop === '1') setLoop('1'); const i = LIST.findIndex(s => tracks(s, voice).length); if (i >= 0) start(i); };
+  const resume = (i, k) => { const d = (P[LIST[i].id] || {}).d || {}; return i === cur && !loading && Math.abs((d[k] || 0) - (d[curV] || 0)) < 1 ? au.currentTime : 0; };
+  $('voices').onclick = e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    voice = b.dataset.v;
+    try { localStorage.setItem('noel2026-voix', voice); } catch {}
+    if (cur < 0 || !tracks(LIST[cur], voice).length) { render(); if (!loading) ahead(); return; }
+    start(cur, voice, resume(cur, voice), loading ? wanted : !au.paused);
+  };
+  $('list').onclick = e => {
+    const li = e.target.closest('.song'), b = e.target.closest('button');
+    if (!b || b.disabled) return;
+    const i = +li.dataset.i;
+    if (b.dataset.k) start(i, b.dataset.k, resume(i, b.dataset.k));
+    else if (i === cur) toggle();
+    else start(i);
+  };
+  $('pp').onclick = toggle; $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+  const fmt = t => (isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}` : '0:00');
+  au.onplay = au.onpause = render;
+  au.onended = () => { if (!loading) step(1); };
+  au.ontimeupdate = () => { if (loading) return; $('cur').textContent = fmt(au.currentTime); $('dur').textContent = fmt(au.duration); if (au.duration) $('seek').value = au.currentTime / au.duration * 1000; };
+  $('seek').oninput = e => { if (au.duration) au.currentTime = e.target.value / 1000 * au.duration; };
+  if ('mediaSession' in navigator) {
+    const ms = navigator.mediaSession, on = (a, f) => { try { ms.setActionHandler(a, f); } catch {} };
+    on('play', () => au.play().catch(() => {})); on('pause', () => au.pause());
+    on('previoustrack', () => step(-1)); on('nexttrack', () => step(1));
+    on('seekto', e => { if (au.duration) au.currentTime = e.seekTime; });
+    const pos = () => { ms.playbackState = au.paused ? 'paused' : 'playing'; if (!loading && isFinite(au.duration) && au.duration) try { ms.setPositionState({ duration: au.duration, position: Math.min(au.currentTime, au.duration), playbackRate: 1 }); } catch {} };
+    ['loadedmetadata', 'play', 'pause', 'seeked'].forEach(x => au.addEventListener(x, pos));
+  }
+  render();
+})();
+</script>
+</body>
+</html>

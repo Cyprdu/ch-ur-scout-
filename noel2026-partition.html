@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noël 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.png">
+<meta name="theme-color" content="#c8231f">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Chorale">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=17">
+<style>@media (max-width: 600px) { .voices.compact { grid-template-columns: repeat(3, minmax(0, 1fr)); } }</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="btn ghost" href="noel2026.html" id="backBtn" title="Mes chants"></a>
+    <span class="spacer"></span>
+    <button class="btn" id="dlBtn" title="Télécharger l'audio avec vos réglages" hidden></button>
+    <a class="btn" id="pdfBtn" download></a>
+  </div>
+</header>
+
+<section class="song-head">
+  <div class="song-head-row">
+    <div>
+      <h1 id="title"></h1>
+      <p id="authors"></p>
+    </div>
+    <div class="head-actions">
+    <div class="zoom" title="Taille de la partition">
+      <button id="zMinus" aria-label="Réduire la partition"></button>
+      <span id="zVal">100 %</span>
+      <button id="zPlus" aria-label="Agrandir la partition"></button>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="choir-card" id="choirCard" hidden>
+  <div class="cc-icon" id="ccIcon"></div>
+  <div class="cc-text">
+    <strong id="ccTitle">Écoutez le chœur, la partition suit</strong>
+    <span id="ccSub">Un enregistrement du chant est synchronisé : les notes et les paroles s’allument en rouge au moment où elles sont chantées.</span>
+  </div>
+  <button class="btn primary cc-btn" id="videoBtn"></button>
+</section>
+
+<main class="score" id="score"><div class="score-inner" id="scoreInner"><div class="loading">Chargement de la partition…</div></div></main>
+
+<div class="dock" id="dock" hidden>
+  <div class="progress" id="progress" title="Se déplacer dans le chant">
+    <div class="track"></div><div class="segs" id="pSegs"></div><div class="fill" id="pFill"></div><div class="knob" id="pKnob"></div>
+  </div>
+  <div class="dock-inner">
+    <div class="transport">
+      <button class="icon-btn" id="restart" title="Revenir au début (Début)"></button>
+      <button class="play" id="play" title="Lecture / pause (Espace)"></button>
+      <button class="icon-btn" id="loop" title="Lire en boucle"></button>
+      <div class="time" id="time"></div>
+    </div>
+    <div class="voices" id="voices"></div>
+    <div class="settings">
+      <div class="tempo" title="Tempo">
+        <button id="tMinus" aria-label="Ralentir"></button>
+        <div class="val" id="tVal" title="Cliquer pour revenir au tempo d'origine"></div>
+        <button id="tPlus" aria-label="Accélérer"></button>
+      </div>
+      <button class="icon-btn" id="metro" title="Métronome"></button>
+      <div class="mixer" title="Équilibre entre l'enregistrement et le piano">
+        <label><span>Enreg.</span><input type="range" id="volRec" min="0" max="100" aria-label="Volume de l'enregistrement"></label>
+        <label><span>Piano</span><input type="range" id="volPiano" min="0" max="100" aria-label="Volume du piano"></label>
+      </div>
+      <div class="struct-wrap">
+        <button class="btn struct-btn" id="structBtn" title="Couplets, reprises et paroles"></button>
+        <div class="struct-pop" id="structPop" hidden>
+          <div class="pop-head"><strong>Couplets et reprises</strong><button class="icon-btn sm" id="structClose" aria-label="Fermer">✕</button></div>
+          <div id="structEditor"></div>
+          <div class="pop-row" id="lyricsRow"><span>Paroles en rouge</span><select class="select" id="lyricsSel"></select></div>
+        </div>
+      </div>
+      <select class="select" id="instr" title="Son">
+        <option value="piano">Piano</option>
+        <option value="organ">Orgue</option>
+      </select>
+    </div>
+  </div>
+</div>
+<dialog class="dl-dialog" id="dlDlg">
+  <div class="pop-head"><strong>Télécharger l’audio</strong><button class="icon-btn sm" id="dlClose" aria-label="Fermer">✕</button></div>
+  <p class="dl-hint">Réglez le son et le volume de chaque voix, écoutez, puis téléchargez : le fichier MP3 reprend ces réglages, ainsi que le tempo et les couplets choisis.</p>
+  <div class="pop-row"><span>Son</span><select class="select" id="dlSrc"></select></div>
+  <div id="dlRows"></div>
+  <div class="dl-actions"><button class="btn" id="dlPlay"></button><button class="btn primary" id="dlGo"></button></div>
+</dialog>
+<div class="status" id="status"></div>
+
+<script src="assets/icons.js?v=5"></script>
+<script>document.write('<script src="noel2026/chants.js?' + Date.now() + '"><\/script>')</script>
+<script src="assets/tone.js"></script>
+<script src="assets/core.js?v=15"></script>
+<script src="noel2026/player.js?69397569"></script>
+</body>
+</html>

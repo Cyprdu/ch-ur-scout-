@@ -60,6 +60,9 @@ def note_overlay(pdf_page, svg, ties=frozenset()):
         cy = (r.y0 + r.y1) / 2
         cand = [(abs(x - r.x0) + abs(y - cy), g, x, y) for g, x, y in uses
                 if r.x0 - 1.5 <= x <= r.x0 + 1.5 and r.y0 - 1 <= y <= r.y1 + 1]
+        if not cand:  # brève : ses barres latérales décalent l'origine du glyphe
+            cand = [(abs(x - r.x0) + abs(y - cy), g, x, y) for g, x, y in uses
+                    if r.x0 - 1.5 <= x <= r.x0 + 5 and r.y0 - 1 <= y <= r.y1 + 1]
         if not cand:
             raise SystemExit(f'tête de note introuvable dans le SVG : {uri} {r}')
         _, g, x, y = min(cand)
@@ -198,7 +201,7 @@ def write_precache():
         dirs[:] = [d for d in dirs if not d.startswith('.') and d not in ('sources', 'node_modules')]
         for f in files:
             rel = os.path.relpath(os.path.join(dirpath, f), SITE).replace(os.sep, '/')
-            if f.startswith('.') or rel in OFFLINE_SKIP or (rel.startswith(('noel/', 'adoration/')) and f.endswith('.mp3')) or f.endswith(('.md', '.jsonc')): continue
+            if f.startswith('.') or rel in OFFLINE_SKIP or rel.startswith('noel2026') or (rel.startswith(('noel/', 'adoration/')) and f.endswith('.mp3')) or f.endswith(('.md', '.jsonc')): continue
             revs[rel] = hashlib.md5(open(os.path.join(dirpath, f), 'rb').read()).hexdigest()[:10]
     with open(os.path.join(SITE, 'precache.js'), 'w', encoding='utf-8') as out:
         out.write('self.PRECACHE = ' + json.dumps(dict(sorted(revs.items())), indent=0) + ';' + chr(10))
